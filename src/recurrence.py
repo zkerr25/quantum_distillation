@@ -1,6 +1,6 @@
 import states
 import circuits
-from qiskit.quantum_info import Statevector
+from qiskit.quantum_info import Statevector, DensityMatrix
 import numpy as np
 import pandas as pd
 import time
@@ -47,7 +47,7 @@ class SweepConfig:
 
 def sample_werner(F, n, rng):
     p = [F] + [(1 - F) / 3] * 3
-    # Picks an integer 0-3 with probabilities assigned according to p (Werner State)
+    # Picks an integer 0-3 with probabilities assigned according to p, based on the fidelity F
     return rng.choice(4, size=n, p=p)
 
 def F_next(F:float)->float:
@@ -87,9 +87,10 @@ def H2(x):
     return -(xlogy(x, x) + xlogy(1 - x, 1 - x)) / np.log(2)
 
 def E_form(F):
-    """Calculates the lower bound on entanglement of formation for a Werner state with Fidelity F, as in PRL eq. 9"""
+    """Calculates the entanglement of formation for a given input F. 
+    Equivalent to calculating the entanglement of formation for a Werner state with fidelity F, as in PRL eq. 9"""
     F = np.asarray(F, dtype=float)
-    f = np.clip(F, 0, 1) # Makes sure no fidelities exceed 1
+    f = np.clip(F, 0, 1) # Ensures the fidelity is a valid input
     h = H2(0.5 + np.sqrt(f * (1 - f)))
     return np.where(f > 0.5, h, 0.0)
 
@@ -337,9 +338,36 @@ def attach_theory(summary):
 
 
 
+# ------------------------------------------------------------------------------------
+
 
 
 # Methods for single round Qiskit simulation:
+
+def ent_frac(M: DensityMatrix) -> float:
+    """Calculates the fully entangled fraction for a mixed state M, following [2, Sec. II-B]"""
+    # Creates the |e> basis
+
+    if (M.data.shape != (4,4)):
+        raise ValueError("Input must be a 4x4 density matrix.")
+
+    basis = np.column_stack([
+        states.phi_0,
+        1j * states.phi_1,
+        1j * states.psi_0,
+        states.psi_1
+    ])
+
+    # Rewrite density matrix in terms of new e basis
+    M_B = basis.conj().T @ M.data @ basis
+
+    # Find largest eigenvalue of Re M
+    M_real = M_B.real
+    eigenvalues = np.linalg.eigvalsh(M_real)
+
+    return float(np.max(eigenvalues))
+
+
 
 def sample_ensemble(ensemble: dict[str, float], rng=None) -> Statevector:
     """Returns a random Bell state according to the probabilties in ensemble"""

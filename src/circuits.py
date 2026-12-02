@@ -43,6 +43,77 @@ def BXOR(s1: Statevector, s2: Statevector)-> tuple[Statevector, Statevector]:
         raise ValueError("Resulting state is entangled, cannot separate into two state vectors")
 
 
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle, Patch
+
+def draw_bxor():
+
+    # Colors for the two entangled pairs
+    pair1_color = "#3984C6"  # Blue
+    pair2_color = "#E69F35"  # Orange
+
+    fig, ax = plt.subplots(figsize=(10, 4))
+
+    # Vertical positions of the four qubits
+    y = {
+        0: 3,
+        1: 2,
+        2: 1,
+        3: 0
+    }
+
+    # Draw the four quantum wires
+    for q in range(4):
+        color = pair1_color if q in [0, 1] else pair2_color
+
+        ax.plot(
+            [0, 7],
+            [y[q], y[q]],
+            color=color,
+            linewidth=2
+        )
+
+    # Add qubit labels and Alice/Bob ownership
+    for q in range(4):
+        ax.text(-0.2, y[q], f"q{q}", ha="right", va="center")
+        owner = "Alice" if q in [0, 2] else "Bob"
+        ax.text(-0.7, y[q], owner, ha="right", va="center")
+
+    # Draw Alice's CNOT: control q0, target q2
+    ax.plot([3, 3], [y[0], y[2]], color="black", linewidth=1.5)
+    ax.add_patch(Circle((3, y[0]), 0.09, color="black"))
+    ax.add_patch(Circle((3, y[2]), 0.18, fill=False,
+                        edgecolor="black", linewidth=1.5))
+    ax.plot([2.88, 3.12], [y[2], y[2]], color="black")
+    ax.plot([3, 3], [y[2] - 0.12, y[2] + 0.12], color="black")
+
+    # Draw Bob's CNOT: control q1, target q3
+    ax.plot([4.5, 4.5], [y[1], y[3]], color="black", linewidth=1.5)
+    ax.add_patch(Circle((4.5, y[1]), 0.09, color="black"))
+    ax.add_patch(Circle((4.5, y[3]), 0.18, fill=False,
+                        edgecolor="black", linewidth=1.5))
+    ax.plot([4.38, 4.62], [y[3], y[3]], color="black")
+    ax.plot([4.5, 4.5], [y[3] - 0.12, y[3] + 0.12], color="black")
+
+    # Legend
+    legend = [
+        Patch(facecolor=pair1_color, label="Pair 1 (control)"),
+        Patch(facecolor=pair2_color, label="Pair 2 (target)")
+    ]
+
+    ax.legend(handles=legend, loc="upper right", frameon=False)
+
+    # Formatting
+    ax.set_title("Bilateral CNOT (BXOR)")
+    ax.set_xlim(-1.5, 7.2)
+    ax.set_ylim(-0.7, 3.7)
+    ax.axis("off")
+
+    plt.tight_layout()
+    plt.show()
+
+
 # Bilateral pi/2 rotations
 def Bx (s: Statevector) -> Statevector:
     """Bilateral rotation about the x-axis. Takes in a single, 2-qubit, statevector."""
