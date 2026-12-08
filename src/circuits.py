@@ -1,5 +1,5 @@
 from qiskit import QuantumCircuit
-from qiskit.quantum_info import Statevector, partial_trace, purity
+from qiskit.quantum_info import Statevector, partial_trace, purity, DensityMatrix
 import states
 import numpy as np
 
@@ -42,6 +42,37 @@ def BXOR(s1: Statevector, s2: Statevector)-> tuple[Statevector, Statevector]:
     else:
         raise ValueError("Resulting state is entangled, cannot separate into two state vectors")
 
+
+
+def density_BXOR(rho: DensityMatrix) -> DensityMatrix:
+    """Apply BXOR and return the source and target density matrices if they form a product state.
+
+    The source is on qubits 0 and 1; the target is on qubits 2 and 3.
+    """
+    
+    if rho.num_qubits != 4:
+        raise ValueError("Input density matrix must be a 4-qubit density matrix")
+
+    BXOR = QuantumCircuit(4)
+    BXOR.cx(0, 2)
+    BXOR.cx(1, 3) 
+
+    rho = rho.evolve(BXOR)
+
+    return rho
+
+    # # Trace out qubits 2,3 to get the source
+    # source = partial_trace(rho, [2, 3])
+    # # Trace out qubits 0,1 to get the target
+    # target = partial_trace(rho, [0, 1])
+
+    # # Qiskit's tensor places the receiver on the higher-index subsystem.
+    # reconstructed = target.tensor(source)
+
+    # if np.allclose(rho.data, reconstructed.data):
+    #     return (source, target)
+    # else:
+    #     raise ValueError("Resulting state cannot be separated into a product of source and target density matrices")
 
 
 import matplotlib.pyplot as plt

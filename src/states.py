@@ -12,6 +12,8 @@ phi_1 = Statevector(np.array([1, 0, 0 ,-1])/np.sqrt(2))
 psi_0 = Statevector(np.array([0, 1, 1 ,0])/np.sqrt(2))
 psi_1 = Statevector(np.array([0, 1, -1 ,0])/np.sqrt(2))
 
+bell_basis = [phi_0, phi_1, psi_0, psi_1]
+
 # Latex representation for each Bell state
 bell_states = {
     "00": r"\Phi^+",
@@ -69,3 +71,11 @@ def werner_state(F: float) -> DensityMatrix:
 
     return (F * DensityMatrix(psi_1)) + (1-F)/3 * (DensityMatrix(phi_0) + DensityMatrix(phi_1) + DensityMatrix(psi_0))
 
+
+# Rewrites a density matrix in the Bell basis
+def rewrite_bell_basis(rho : DensityMatrix) -> DensityMatrix:
+    """Rewrites the density matrix in the Bell basis and returns it"""
+
+    Q = np.column_stack([phi_0, phi_1, psi_0, psi_1])
+
+    return DensityMatrix(Q.conj().T @ rho.data @ Q)

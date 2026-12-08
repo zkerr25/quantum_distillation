@@ -393,9 +393,8 @@ def bell_twirl(s: Statevector, rng=None) -> Statevector:
 
     triplet_states = ["00", "01", "10"]
 
-    label = states.get_bell_state(rng.choice(triplet_states))
-
-    if label == "11":
+    # If the input state is already psi_1, then it is invariant under the twirl. Otherwrise, randomly choose one of the other three states
+    if s.equiv(states.psi_1):
         return s
     else:
         return states.get_bell_state(rng.choice(triplet_states))
