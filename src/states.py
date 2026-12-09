@@ -6,6 +6,9 @@ import numpy as np
 zero = Statevector.from_label('0')
 one = Statevector.from_label('1')
 
+# 4 qubit computational basis
+comp_basis = [zero.tensor(zero), zero.tensor(one), one.tensor(zero), one.tensor(one)]
+
 # Bell Basis
 phi_0 = Statevector(np.array([1, 0, 0 ,1])/np.sqrt(2))
 phi_1 = Statevector(np.array([1, 0, 0 ,-1])/np.sqrt(2))
@@ -79,3 +82,12 @@ def rewrite_bell_basis(rho : DensityMatrix) -> DensityMatrix:
     Q = np.column_stack([phi_0, phi_1, psi_0, psi_1])
 
     return DensityMatrix(Q.conj().T @ rho.data @ Q)
+
+
+# Reverts a density matrix written in the Bell basis back in the computational basis
+def revert_comp_basis(rho : DensityMatrix) -> DensityMatrix:
+    """Reverts a density matrix initially in the Bell basis back into the computational basis then returns it"""
+
+    Q = np.column_stack([phi_0, phi_1, psi_0, psi_1])
+
+    return DensityMatrix(Q @ rho.data @ Q.conj().T)
