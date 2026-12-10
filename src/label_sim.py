@@ -360,7 +360,7 @@ def plot_total_entanglement(summ, min_pairs=100, ax=None):
     ax.plot([], [], "k:", label="starting entanglement (ceiling)")
     ax.set_xlabel("round")
     ax.set_ylabel("entanglement per original pair (ebits)")
-    ax.set_title("Total entanglement vs round")
+    ax.set_title("Retained entanglement vs round")
     ax.legend(fontsize=8)
     return ax
 

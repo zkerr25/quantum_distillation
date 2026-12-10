@@ -9,7 +9,7 @@ import numpy as np
 # Methods for single round Qiskit simulation:
 
 def ent_frac(M: DensityMatrix) -> float:
-    """Calculates the fully entangled fraction for a mixed state M, following [2, Sec. II-B]"""
+    """Calculates the fully entangled fraction for a 2-qubit mixed state M, following [2, Sec. II-B]"""
     # Creates the |e> basis
 
     if (M.data.shape != (4,4)):
