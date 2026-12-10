@@ -335,9 +335,9 @@ def plot_pairs_remaining(summ, ax=None):
     ax.plot(k, n0_max / 2.0**k, "k--", lw=0.8, label="n0 / 2^k (upper bound)")
 
     ax.set_yscale("log")
-    ax.set_xlabel("round")
-    ax.set_ylabel("pairs remaining")
-    ax.set_title("Pairs remaining vs round")
+    ax.set_xlabel("Round")
+    ax.set_ylabel("Pairs remaining")
+    ax.set_title("Pairs Remaining vs Round")
     ax.legend(fontsize=8)
     return ax
 
@@ -358,9 +358,9 @@ def plot_total_entanglement(summ, min_pairs=100, ax=None):
         ax.axhline(float(E_form(F0)), color=c, ls=":", lw=1)   # ceiling n0*E(F0) / n0
 
     ax.plot([], [], "k:", label="starting entanglement (ceiling)")
-    ax.set_xlabel("round")
-    ax.set_ylabel("entanglement per original pair (ebits)")
-    ax.set_title("Retained entanglement vs round")
+    ax.set_xlabel("Round")
+    ax.set_ylabel("Entanglement per Original Pair (ebits)")
+    ax.set_title("Retained Entanglement per Initial Pair vs Round")
     ax.legend(fontsize=8)
     return ax
 
