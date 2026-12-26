@@ -7807,7 +7807,7 @@ a.anchor-link {
 <p>The density matrix simulation begins with the initial Werner state of fidelity F.</p>
 <p>$$W_F = F |\psi^-\rangle \langle\psi^-| + \frac{1-F}{3}(|\psi^+\rangle \langle\psi^+| + |\phi^+\rangle \langle\phi^+| + |\phi^-\rangle \langle\phi^-|)$$</p>
 <p>as in [2, Eq. (17)]. At each step of the protocol, the effects of the step are shown on both the direct sample and the density matrix. Predicted results are compared against the density matrix result for verification.</p>
-<p>The simulation uses an initial fidelity $F=.75$. $.75$ is chosen so the simulation shows an improvement in fidelity. For $F\leq \frac{1}{2}$, there is no improvement in fidelity. Below, a Bell ensemble is created with a probability distribution according to the fidelity $ F$, and two pairs $p_1$ and $p_2$ are sampled from it. The matrix representation of a Werner state is also written in the Bell basis, ordered by $\phi^+, \phi^-, \psi^+, \psi^-$</p>
+<p>The simulation uses an initial fidelity $F=.75$. The fidelity of $.75$ is chosen so the simulation shows an improvement in fidelity. For $F\leq \frac{1}{2}$, there is no improvement in fidelity. Below, a Bell ensemble is created with a probability distribution according to the fidelity $ F$, and two pairs $p_1$ and $p_2$ are sampled from it. The matrix representation of a Werner state is also written in the Bell basis, ordered by $\left(\phi^+, \phi^-, \psi^+, \psi^-\right)$</p>
 </div>
 </div>
 </div>
@@ -7816,7 +7816,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [49]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [97]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -7853,7 +7853,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [98]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># The Fidelity F of the ensemble</span>
@@ -7951,7 +7951,7 @@ $\displaystyle |p_2\rangle = \frac{\sqrt{2}}{2} |01\rangle- \frac{\sqrt{2}}{2} |
 <h2 id="1.)-$%5Csigma_y$-Rotation">1.) $\sigma_y$ Rotation<a class="anchor-link" href="#1.)-$%5Csigma_y$-Rotation">¶</a></h2><p>Referencing the steps outlined in [1, Seq. A1], first a unilateral $\sigma_y$ rotation is performed, which converts $\psi^-$ states to $\phi^+$ states.</p>
 <p>$$(\sigma_y \otimes I)|\psi^-\rangle = (\sigma_y \otimes I)\frac{1}{\sqrt{2}}(|\uparrow \downarrow \rangle - |\downarrow \uparrow \rangle) = \frac{1}{\sqrt{2}}(i|\downarrow \downarrow \rangle + i|\uparrow \uparrow \rangle)$$
 $$=i|\phi^+\rangle$$</p>
-<p>Since global phases are ignored, this creates a Werner state with $\phi^+$ as the standard state, with fidelity $F$, as seen in the Bell basis representation of $W_F$.</p>
+<p>Ignoring global phase, this creates a Werner state with $\phi^+$ as the standard state, with fidelity $F$, as seen in the Bell basis representation of $W_F$.</p>
 </div>
 </div>
 </div>
@@ -7960,7 +7960,7 @@ $$=i|\phi^+\rangle$$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [51]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [99]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Perform Pauli y rotations on the first qubit in each pair: q0 and q2</span>
@@ -8036,7 +8036,7 @@ $\displaystyle |p_2\rangle = - \frac{\sqrt{2} i}{2} |00\rangle- \frac{\sqrt{2} i
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.)-BXOR">2.) BXOR<a class="anchor-link" href="#2.)-BXOR">¶</a></h2><p>The goal of this stage in the operation is to increase the probability that pairs are in the $\phi^+$ state, to later be rotated back into the final desired $\psi^-$ singlet state. To achieve this, a BXOR operation is performed on both pairs, with an arbitrary choice of source and target pairs, followed by a measurement of the target pairs. The analysis of how the BXOR and measurement steps improve the fidelity is done further below. For now, note that two $\phi^+$ states are invariant under the BXOR operation, which preserves the desired state. Below, a BXOR operation is applied with $p_1$ as the source and $p_2$ as the target. The implementation matches the diagram in <a href="03_operations.ipynb">03_operations</a>. A BXOR operation is also performed on two Werner states, and the resulting partial density matrices of the source $\rho_s$ and the target $\rho_t$ are shown.</p>
+<h2 id="2.)-BXOR">2.) BXOR<a class="anchor-link" href="#2.)-BXOR">¶</a></h2><p>The goal of this stage in the operation is to increase the probability that pairs are in the $\phi^+$ state, to later be rotated back into the final desired $\psi^-$ singlet state. To achieve this, a BXOR operation is performed on both pairs, with an arbitrary choice of source and target pairs, followed by a measurement of the target pairs. The analysis of how the BXOR and measurement steps improve the fidelity is done further below. For now, note that two $\phi^+$ states are invariant under the BXOR operation, which preserves the desired state. Below, a BXOR operation is applied with $p_1$ as the source and $p_2$ as the target. The implementation matches the diagram in <a href="03_operations.ipynb">03_operations</a>. A BXOR operation is also performed on two Werner states, and the resulting partial density matrices of the source $\rho_s$ and the target $\rho_t$, shown below.</p>
 </div>
 </div>
 </div>
@@ -8045,7 +8045,7 @@ $\displaystyle |p_2\rangle = - \frac{\sqrt{2} i}{2} |00\rangle- \frac{\sqrt{2} i
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [52]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [100]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#BXOR with p1 as the source, and p2 as the target</span>
@@ -8134,7 +8134,7 @@ $\displaystyle |p_2\rangle = \frac{\sqrt{2}}{2} |00\rangle+\frac{\sqrt{2}}{2} |1
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.)-Measurement-Test">3.) Measurement Test<a class="anchor-link" href="#3.)-Measurement-Test">¶</a></h2><p>Next, Alice and Bob perform a test by measuring the target pair. Both qubits in the target pair are measured by Alice &amp; Bob individually. If the measured spins are parallel ($|\uparrow \uparrow \rangle=|00\rangle$ or $|\downarrow \downarrow \rangle = |11\rangle$), then the unmeasured source pair is kept. Otherwise, it is discarded. Alice and Bob must use two-way classical communication to report the results of their measurements to each other, in order for them to successfully coordinate which pairs to discard and which to keep. This test step means that the available pairs to repeat the protocol must be at least halved each round, as half the pairs are consumed in measurement.</p>
+<h2 id="3.)-Measurement-Test">3.) Measurement Test<a class="anchor-link" href="#3.)-Measurement-Test">¶</a></h2><p>Next, Alice and Bob perform a test by measuring the target pair. Both qubits in the target pair are measured by Alice &amp; Bob individually. If the measured spins are parallel $\left(|\uparrow \uparrow \rangle=|00\rangle \text{ or } |\downarrow \downarrow \rangle = |11\rangle \right)$, then the unmeasured source pair is kept. Otherwise, it is discarded. Alice and Bob must use two-way classical communication to report the results of their measurements to each other, in order for them to successfully coordinate which pairs to discard and which to keep. This test step means that the available pairs to repeat the protocol must be at least halved each round, as half the pairs are consumed in measurement.</p>
 <p>Below, the target pair $|p_2\rangle$ is measured and its result is displayed.</p>
 </div>
 </div>
@@ -8144,7 +8144,7 @@ $\displaystyle |p_2\rangle = \frac{\sqrt{2}}{2} |00\rangle+\frac{\sqrt{2}}{2} |1
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [53]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [101]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">outcome</span><span class="p">,</span> <span class="n">p2</span> <span class="o">=</span> <span class="n">p2</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span>
@@ -8175,7 +8175,7 @@ $\displaystyle \text{Measurement of } |p_2\rangle \text{ produced } 11 \rightarr
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Fidelity-Analysis">Fidelity Analysis<a class="anchor-link" href="#Fidelity-Analysis">¶</a></h2><p>The BXOR and testing steps result in the kept pairs having a greater probability of being $\phi^+$ states. To see this, use the two-bit labels to define the input states, i.e., $|\phi^+\rangle=|p_{00}\rangle$. From <a href="03_operations.ipynb">03_operations</a>, the BXOR transforms Bell states according to:</p>
+<h2 id="Fidelity-Analysis">Fidelity Analysis<a class="anchor-link" href="#Fidelity-Analysis">¶</a></h2><p>The BXOR and testing steps result in the kept pairs having a greater probability of being $\phi^+$ states. To see this, use the two-bit labels to define the input states, e.g. $|\phi^+\rangle=|p_{00}\rangle$. From <a href="03_operations.ipynb">03_operations</a>, the BXOR transforms Bell states according to:</p>
 <p>$$|p_{i,j}\rangle |p_{k,l}\rangle \xrightarrow{\text{ BXOR }} |p_{i\oplus k, j}\rangle|p_{k,j\oplus l}\rangle$$</p>
 <p>with $|p_{i,j}\rangle$ as the source and $|p_{k,l}\rangle$ as the target.</p>
 <p>In order for the resulting source to be a $\phi^+$ state, $i \oplus k = 0$ and $j=0$, which is equivalent to $i=k$ and $j=0$. To pass, $j\oplus l =0$, equivalently $j=l$. Thus, for the source to pass and be a $\phi^+$ state, $j=l=0$ and $i=k$. The $j=l=0$ condition means the input pairs must be $\phi^\pm$ states, and the $i=k$ condition means their phases must match. So, the input states are either both $\phi^+$ states or both $\phi^-$ states. Let $q=\frac{1-F}{3}$. Since the unilateral $\sigma_y$ rotation maps $\psi^-\rightarrow\phi^+$, the probability of the input being a $\phi^+$ state is $F$, and the probability of $\phi^-$ is $q$. Therefore</p>
@@ -8189,7 +8189,7 @@ $$\text{P(Both } \psi^\pm \text{)} = (q+q)(q+q)=4q^2$$</p>
 <p>$$F' = \text{P(Source is } \phi^+ \text{ | passed)} = \frac{F^2 + q^2}{F^2+2Fq + 5q^2}$$</p>
 <p>Substituting $q=\frac{1-F}{3}$ gives</p>
 <p>$$F' = \frac{F^2+\frac{1}{9}(1-F)^2}{F^2+ \frac{2}{3}F(1-F) + \frac{5}{9}(1-F)^2}=\frac{10F^2-2F+1}{8F^2-4F+5}$$</p>
-<p>This recurrence relation matches [1, Eq. (7)]. To verify the results, the fidelity-based calculation of P(Pass) $= F^2+2Fq + 5q^2$ is compared against the qiskit density matrix calculation of $\rho_t$, further described below. These both take two independent approaches to calculate the probability of a pair passing. The density matrix result comes from the evolution of the initial Werner state through the recurrence protocol above, while the fidelity-based calculation comes from the Bell label interpretation of BXOR described above. The two are shown to match later below.</p>
+<p>This recurrence relation matches [1, Eq. (7)]. To verify the results, the fidelity-based calculation of $\text{P(Pass)} = F^2+2Fq + 5q^2$ is compared against the qiskit density matrix calculation of $\rho_t$, further described below. These both take two independent approaches to calculate the probability of a pair passing. The density matrix result comes from the evolution of the initial Werner state through the recurrence protocol above, while the fidelity-based calculation comes from the Bell label interpretation of BXOR described above. The two are shown to match later below.</p>
 </div>
 </div>
 </div>
@@ -8200,7 +8200,7 @@ $$\text{P(Both } \psi^\pm \text{)} = (q+q)(q+q)=4q^2$$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Examining the density matrix of the target pair in the Bell basis, $\rho_t$, shows that it has the following probability distribution of being in each of the Bell states. Since the $\phi^\pm$ states have parallel spin, the probability of passing is the probability of the target being in either the $\phi^+$ or $\phi^-$ state. That is $\text{P(Pass)} = \text{P}(\phi^+) + \text{P}(\phi^-)$. Note that the Bell basis is ordered as $\phi^+, \phi^-, \psi^+, \psi^-$.</p>
+<p>Examining the density matrix of the target pair in the Bell basis, $\rho_t$, shows that it has the following probability distribution of being in each of the Bell states. Since the $\phi^\pm$ states have parallel spin, the probability of passing is the probability of the target being in either the $\phi^+$ or $\phi^-$ state. That is $\text{P(Pass)} = \text{P}(\phi^+) + \text{P}(\phi^-)$. Note that the Bell basis is ordered as $\left(\phi^+, \phi^-, \psi^+, \psi^- \right)$.</p>
 </div>
 </div>
 </div>
@@ -8209,7 +8209,7 @@ $$\text{P(Both } \psi^\pm \text{)} = (q+q)(q+q)=4q^2$$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [54]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [102]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">r_t</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">"latex"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="sa">r</span><span class="s2">"\rho_t = "</span><span class="p">))</span>
@@ -8291,10 +8291,10 @@ $$
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [103]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"For density matrix $\rho_t$:  $\text</span><span class="se">{{</span><span class="s2">P(Pass)</span><span class="se">}}</span><span class="s2">$ = $</span><span class="si">{</span><span class="n">density_p_pass</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">$"</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"Density matrix $\rho_t$:  $\text</span><span class="se">{{</span><span class="s2">P(Pass)</span><span class="se">}}</span><span class="s2">$ = $</span><span class="si">{</span><span class="n">density_p_pass</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">$"</span><span class="p">))</span>
 
 <span class="n">q</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">F</span><span class="p">)</span><span class="o">/</span><span class="mi">3</span>
 <span class="n">f_p_pass</span> <span class="o">=</span> <span class="n">F</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">F</span><span class="o">*</span><span class="n">q</span> <span class="o">+</span> <span class="mi">5</span><span class="o">*</span><span class="p">(</span><span class="n">q</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
@@ -8311,7 +8311,7 @@ $$
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>For density matrix $\rho_t$:  $\text{P(Pass)}$ = $0.7222$</p>
+<p>Density matrix $\rho_t$:  $\text{P(Pass)}$ = $0.7222$</p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8338,7 +8338,7 @@ $$
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [56]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [104]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Define input fidelity values</span>
@@ -8401,7 +8401,7 @@ $$P_{11} = I \otimes I \otimes |11\rangle\langle 11|$$</p>
 <p>Let $\rho'$ represent the 4-qubit density matrix after measurement. So $\rho'$ is</p>
 <p>$$\rho' = \frac{(P_{00}+P_{11}) \rho (P_{00}+P_{11})^\dagger}{\text{tr(}{(P_{00}+P_{11})(P_{00}+P_{11})^\dagger \rho)}}$$</p>
 <p>Note that $\text{tr(}{(P_{00}+P_{11})(P_{00}+P_{11})^\dagger \rho)}$ is equal to the probability of measuring $00$ or $11$, which is just $\text{P(Pass)}$ from above. Also, because $P_{00}$ and $P_{11}$ are Hermitian, the complete state after measurement simplifies to</p>
-<p>$$\rho' = \frac{(P_{00}+P_{11}) \rho (P_{00}+P_{11})}{P(Pass)} $$</p>
+<p>$$\rho' = \frac{(P_{00}+P_{11}) \rho (P_{00}+P_{11})}{\text{P(Pass)}} $$</p>
 <p>Thus, the density matrix of the source pair after the test is performed is
 $$\rho_s' = \frac{\text{tr}_{2,3}((P_{00}+P_{11}) \rho (P_{00}+P_{11}))}{\text{P(Pass)}}$$</p>
 <p>Below, $\rho_s'$ is calculated, following the equations described above.</p>
@@ -8413,7 +8413,7 @@ $$\rho_s' = \frac{\text{tr}_{2,3}((P_{00}+P_{11}) \rho (P_{00}+P_{11}))}{\text{P
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [57]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [105]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">Math</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\text{Source Density Matrix After Testing:}"</span><span class="p">))</span>
@@ -8492,7 +8492,7 @@ $$
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [58]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [106]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">density_f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">rho_s_bell</span><span class="o">.</span><span class="n">data</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
@@ -8542,7 +8542,7 @@ $$
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [59]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [107]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">Math</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\text{After } \sigma_y \text{ rotation: }"</span><span class="p">))</span>
@@ -8616,7 +8616,7 @@ $\displaystyle |p_1\rangle = \frac{\sqrt{2} i}{2} |01\rangle- \frac{\sqrt{2} i}{
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Entanglement-Analysis">Entanglement Analysis<a class="anchor-link" href="#Entanglement-Analysis">¶</a></h2>
+<h1 id="Entanglement-Analysis">Entanglement Analysis<a class="anchor-link" href="#Entanglement-Analysis">¶</a></h1>
 </div>
 </div>
 </div>
@@ -8642,7 +8642,7 @@ $$P_{10} = I \otimes I \otimes |10\rangle\langle 10|$$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [60]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [108]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Create the two projection operators</span>
@@ -8710,7 +8710,7 @@ $$
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [61]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [109]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">entangled_frac</span> <span class="o">=</span> <span class="n">recurrence</span><span class="o">.</span><span class="n">ent_frac</span><span class="p">(</span><span class="n">rho_s</span><span class="p">)</span>
@@ -8749,7 +8749,7 @@ $\displaystyle \text{Entanglement of formation E(} \rho_s^{\text{fail}} \text{)}
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Another way to see that the entanglement of formation is zero is by its definition. Entanglement of formation for a mixture $M$ is defined as the amount of entanglement required to locally prepare $M$; that is, how many pure singlets are required to create $M$. Since $\rho_s^\text{fail} = \frac{I_4}{4} = \frac{I_2}{2} \otimes \frac{I_2}{2}$, then $\rho_s^\text{fail}$ is separable, thus requiring zero entanglement to locally prepare $\rho_s^\text{fail}$.</p>
-<p>Therefore, since $E(\rho_s^\text{fail}) = 0$, for Werner state inputs there is no distillable entanglement available in the set of failed pairs.</p>
+<p>Therefore, since $E(\rho_s^\text{fail}) = 0$, for Werner state inputs there is no distillable entanglement available in the set of failed source pairs.</p>
 </div>
 </div>
 </div>
@@ -8769,7 +8769,7 @@ $\displaystyle \text{Entanglement of formation E(} \rho_s^{\text{fail}} \text{)}
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [62]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [110]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">E_form_initial</span> <span class="o">=</span> <span class="n">E_form</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
@@ -8799,7 +8799,7 @@ $\displaystyle \text{Initial entanglement } E(W_F) =  0.3546$
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Next, the entanglement of formation of passing source pairs, $E(\rho_s')$, is calculated. This value is an increase over the initial entanglement, demonstrating how the recurrence protocol concentrates entanglement into retained pairs. While there is an increase in entanglement, this does not contradict the key fact that local operations and measurements cannot increase the net expected entanglement. The quantity $E(\rho_s')$ represents the entanglement per retained pair and can increase, while the total expected entanglement across all retained pairs cannot.</p>
-<p>Since each round of the recurrence protocol loses at least half its pairs through measurement, and even more from discarding, the total number of pairs remaining in the protocol decreases much faster than entanglement can be concentrated. So while the entanglement is concentrated into the remaining pairs, the loss of the total number of pairs lowers the net entanglement, ensuring no average increase. A plot of the net entanglement for the label based Monte-Carlo simulation is shown in <a href="05_label_recurrence_sim.ipynb">05_label_recurrence_sim</a>, demonstrating how there is no increase in the mean net entanglement throughout the protocol.</p>
+<p>Since each round of the recurrence protocol loses at least half its pairs through measurement, and even more from discarding, the total number of pairs remaining in the protocol decreases much faster than entanglement can be concentrated. While the entanglement is concentrated into the remaining pairs, the loss of the total number of pairs lowers the net entanglement, ensuring no average increase. A plot of the net entanglement for the label based Monte-Carlo simulation is shown in <a href="05_label_recurrence_sim.ipynb">05_label_recurrence_sim</a>, demonstrating how there is no increase in the mean net entanglement throughout the protocol.</p>
 </div>
 </div>
 </div>
@@ -8808,7 +8808,7 @@ $\displaystyle \text{Initial entanglement } E(W_F) =  0.3546$
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [63]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [111]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">states</span><span class="o">.</span><span class="n">rewrite_bell_basis</span><span class="p">(</span><span class="n">rho_s_passed</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">"latex"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="sa">r</span><span class="s2">"\rho_s' = "</span><span class="p">))</span>
@@ -8862,7 +8862,7 @@ $\displaystyle \text{Retained pair entanglement } E(\rho_s') =  0.4418$
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [64]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [112]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Define input fidelity values</span>
@@ -8933,7 +8933,7 @@ $\displaystyle \text{Retained pair entanglement } E(\rho_s') =  0.4418$
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>At the end of the protocol, the retained state is Bell-diagonal, with a new fidelity $F'$. If the input fidelity $F&gt; \frac{1}{2}$, then $F'&gt;F$ and the entanglement of formation of the retained pairs increases from its initial value. The exact relation between $F$ and $F'$ is plotted above. The improvement in fidelity becomes small as F approaches either $\frac{1}{2}$ or $1$.</p>
 <p>Each iteration of the protocol consumes at least half of all pairs as they are measured in the testing step. Potentially more pairs are lost, as they are discarded when their targets pairs fail the mesaurement test.</p>
-<p>This substantial baseline consumption of pairs makes it difficult for the recurrence protocol to produce states with fidelity close to $1$, particularly because the fidelity improvement becomes progressivley smaller as $F$ approaches approaches $1$.</p>
+<p>This substantial baseline consumption of pairs makes it difficult for the recurrence protocol to produce states with fidelity close to $1$, particularly because the fidelity improvement becomes progressively smaller as $F$ approaches approaches $1$.</p>
 </div>
 </div>
 </div>
